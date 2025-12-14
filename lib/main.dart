@@ -39,7 +39,6 @@ class _MyAppState extends State<MyApp> {
             itemCount: notes.length,
             itemBuilder: (BuildContext context, int index) {
               return Container(
-                height: 200,
                 padding: EdgeInsets.all(16),
                 margin: EdgeInsets.all(16),
                 decoration: BoxDecoration(
@@ -51,7 +50,12 @@ class _MyAppState extends State<MyApp> {
                     children: [
                       Text(notes[index].title, style: TextStyle(fontSize: 30,),),
                       Gap(5),
-                      Text(notes[index].description, style: TextStyle(fontSize: 22, color: Colors.red),),
+                      Divider(
+                        thickness: 1,
+                        indent: 5,
+                        endIndent: 5,
+                      ),
+                      Text(notes[index].description, style: TextStyle(fontSize: 22, color: Colors.grey[200]),),
                     ],
                   ),
               );
