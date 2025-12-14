@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 
 void main() {
   runApp(MaterialApp(home: MyApp()));
@@ -14,28 +15,61 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
 
 
-  List<Widget> containers = [];
+  List<Note> notes = [
+    Note(title: "1234", description: "5678"),
+    Note(title: "abcd", description: "efgh")
+  ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
           floatingActionButton: FloatingActionButton(
             onPressed: (){
               setState(() {
-                containers = List.from(containers)
-                  ..add(Container(height: 100, color: Colors.red))
-                  ..add(Container(height: 100, color: Colors.yellow));
+                notes.add(Note(title: "happy", description: "cat"));
               });
-              print(containers);
             },
+            child: const Icon(Icons.add),
           ),
           appBar: AppBar(
             title: Text("Note App", style: TextStyle(fontSize: 30,),),
             centerTitle: true,
 
           ),
-          body: ListView(
-            children: containers
+          body: ListView.builder(
+            itemCount: notes.length,
+            itemBuilder: (BuildContext context, int index) {
+              return Container(
+                height: 200,
+                padding: EdgeInsets.all(16),
+                margin: EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.green,
+                  borderRadius: BorderRadius.circular(40),
+                ),
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(notes[index].title, style: TextStyle(fontSize: 30,),),
+                      Gap(5),
+                      Text(notes[index].description, style: TextStyle(fontSize: 22, color: Colors.red),),
+                    ],
+                  ),
+              );
+            },
+
           )
       );
   }
+}
+
+
+
+class Note {
+  final String title;
+  final String description;
+
+  Note({
+    required this.title,
+    required this.description,
+  });
 }
