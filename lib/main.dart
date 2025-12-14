@@ -48,7 +48,20 @@ class _MyAppState extends State<MyApp> {
                 child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(notes[index].title, style: TextStyle(fontSize: 30,),),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(notes[index].title, style: TextStyle(fontSize: 30,),),
+                          IconButton(
+                            icon: Icon(Icons.delete),
+                            onPressed: () {
+                              setState(() {
+                                notes.removeAt(index);
+                              });
+                            },
+                          )
+                        ],
+                      ),
                       Gap(5),
                       Divider(
                         thickness: 1,
