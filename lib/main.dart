@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(MaterialApp(home: MyApp()));
 }
 
 class MyApp extends StatefulWidget {
@@ -12,34 +12,30 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  int _count = 0;
 
-  void _incrementCounter() {
-    setState(() {
-      _count ++;
-    });
-  }
 
+  List<Widget> containers = [];
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold(
+    return Scaffold(
           floatingActionButton: FloatingActionButton(
-            onPressed: _incrementCounter,
+            onPressed: (){
+              setState(() {
+                containers = List.from(containers)
+                  ..add(Container(height: 100, color: Colors.red))
+                  ..add(Container(height: 100, color: Colors.yellow));
+              });
+              print(containers);
+            },
           ),
           appBar: AppBar(
             title: Text("Note App", style: TextStyle(fontSize: 30,),),
+            centerTitle: true,
 
           ),
-          body: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Center(child: Text("count: $_count", style: TextStyle(fontSize: 30,))),
-                ],
-              )
+          body: ListView(
+            children: containers
           )
-      ),
-    );
+      );
   }
 }
