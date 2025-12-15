@@ -21,9 +21,9 @@ class _MyAppState extends State<MyApp> {
           floatingActionButton: FloatingActionButton(
             onPressed: (){
               setState(() {
-                containers = List.from(containers)
-                  ..add(Container(height: 100, color: Colors.red))
-                  ..add(Container(height: 100, color: Colors.yellow));
+                containers = List.from(containers);
+                containers.add(Container(height: 100, color: Colors.red));
+                containers.add(Container(height: 100, color: Colors.yellow));
               });
               print(containers);
             },
