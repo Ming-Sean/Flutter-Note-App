@@ -12,6 +12,15 @@ class NoteService {
     _notes.removeAt(index);
   }
 
+  void addNote({
+    required String title,
+    required String description,
+  }){
+    title = title.isEmpty ? "無標題" : title;
+    description = description.isEmpty ? "無內容" : description;
+    _notes.add(Note(title: title, description: description));
+  }
+
   get notes => _notes;
 
 }

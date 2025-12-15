@@ -31,7 +31,7 @@ class NoteCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(note.title, style: TextStyle(fontSize: 30,),),
+              Text(note.title, style: const TextStyle(fontSize: 30,),),
               IconButton(
                 icon: Icon(Icons.delete),
                 onPressed: removeNote,
