@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
+import 'package:week2_1/model/note.dart';
+import 'package:week2_1/component/note_card.dart';
+import 'package:week2_1/service/note_service.dart';
 
 void main() {
   runApp(MaterialApp(home: MyApp()));
@@ -14,18 +16,15 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
 
+  NoteService noteService = NoteService();
 
-  List<Note> notes = [
-    Note(title: "1234", description: "5678"),
-    Note(title: "abcd", description: "efgh")
-  ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
           floatingActionButton: FloatingActionButton(
             onPressed: (){
               setState(() {
-                notes.add(Note(title: "happy", description: "cat"));
+                noteService.notes.add(Note(title: "happy", description: "cat"));
               });
             },
             child: const Icon(Icons.add),
@@ -36,57 +35,20 @@ class _MyAppState extends State<MyApp> {
 
           ),
           body: ListView.builder(
-            itemCount: notes.length,
+            itemCount: noteService.notes.length,
             itemBuilder: (BuildContext context, int index) {
-              return Container(
-                padding: EdgeInsets.all(16),
-                margin: EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.green,
-                  borderRadius: BorderRadius.circular(40),
-                ),
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(notes[index].title, style: TextStyle(fontSize: 30,),),
-                          IconButton(
-                            icon: Icon(Icons.delete),
-                            onPressed: () {
-                              setState(() {
-                                notes.removeAt(index);
-                              });
-                            },
-                          )
-                        ],
-                      ),
-                      Gap(5),
-                      Divider(
-                        thickness: 1,
-                        indent: 5,
-                        endIndent: 5,
-                      ),
-                      Text(notes[index].description, style: TextStyle(fontSize: 22, color: Colors.grey[200]),),
-                    ],
-                  ),
+              return NoteCard(
+                note: noteService.notes[index],
+                index: index,
+                removeNote: (){
+                    setState(() {
+                      noteService.removeNote(index);
+                    });
+                  },
               );
             },
 
           )
       );
   }
-}
-
-
-
-class Note {
-  final String title;
-  final String description;
-
-  Note({
-    required this.title,
-    required this.description,
-  });
 }
